@@ -1,109 +1,186 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const FieldDeskApp());
+import 'core/auth/auth_service.dart';
+import 'core/auth/session_controller.dart';
+import 'core/realtime/realtime.dart';
+import 'data/app_state.dart';
+import 'data/sample_data.dart';
+import 'models/models.dart';
+import 'screens/auth/auth_screens.dart';
+import 'screens/home_shell.dart';
+import 'screens/splash_screen.dart';
+import 'theme/colors.dart';
+import 'theme/theme.dart';
 
-/// Brand colours.
-class Palette {
-  Palette._();
-  static const ink = Color(0xFF0F1B2D);
-  static const paper = Color(0xFFF6F4EE);
-  static const orange = Color(0xFFFF6B2C);
-  static const mist = Color(0xFF94A3B8);
+/// Chat server. `--dart-define=HMS_REALTIME_URL=wss://…`; without it the
+/// chat runs against an on-device simulation.
+const realtimeUrl = String.fromEnvironment('HMS_REALTIME_URL');
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(HoldMyScopeApp(
+    session: SessionController(
+      auth: DemoAuthService(),
+      store: SecureTokenStore(),
+    ),
+    realtime: (state, session) => realtimeUrl.isNotEmpty
+        ? WebSocketRealtime(Uri.parse(realtimeUrl), token: () async {
+            await session.ensureFresh();
+            return session.bearer;
+          })
+        : DemoRealtime(
+            peers: (wid) => [
+              for (final p in state.ws(wid).participants)
+                if (!p.isMe && !p.invited) DemoPeer(p.name, p.org),
+            ],
+          ),
+  ));
 }
 
-class FieldDeskApp extends StatelessWidget {
-  const FieldDeskApp({super.key});
+class HoldMyScopeApp extends StatefulWidget {
+  const HoldMyScopeApp(
+      {super.key,
+      required this.session,
+      this.showSplash = true,
+      this.realtime});
+  final SessionController session;
+  final bool showSplash;
+
+  /// Opens the live chat channel for a signed-in account. Null in tests.
+  final RealtimeTransport Function(AppState, SessionController)? realtime;
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'FieldDesk',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Palette.orange),
-        scaffoldBackgroundColor: Palette.ink,
-        useMaterial3: true,
-      ),
-      home: const HoldOnScreen(),
-    );
+  State<HoldMyScopeApp> createState() => _HoldMyScopeAppState();
+}
+
+class _HoldMyScopeAppState extends State<HoldMyScopeApp> {
+  final _nav = GlobalKey<NavigatorState>();
+
+  /// Data for the signed-in account. Replaced on every sign-in and wiped on
+  /// sign-out, so one account never sees another's data.
+  AppState _state = _blank();
+  String? _stateOwner;
+
+  String? _pendingCode;
+  List<String> _pendingTeammates = const [];
+
+  static AppState _blank() => buildEmptyState(
+        UserProfile(name: '', email: ''),
+        const Company('—', '', '', '—', Hms.paper),
+      );
+
+  @override
+  void initState() {
+    super.initState();
+    widget.session.addListener(_onSession);
+    widget.session.restore();
   }
-}
 
-class HoldOnScreen extends StatelessWidget {
-  const HoldOnScreen({super.key});
+  @override
+  void dispose() {
+    widget.session.removeListener(_onSession);
+    _state.detachRealtime();
+    super.dispose();
+  }
+
+  void _onSession() {
+    final s = widget.session;
+    if (s.status == SessionStatus.signedOut && _stateOwner != null) {
+      _state.detachRealtime();
+      _state = _blank();
+      _stateOwner = null;
+      _nav.currentState?.popUntil((r) => r.isFirst);
+    }
+    if (s.status == SessionStatus.signedIn &&
+        s.org != null &&
+        !s.needsProfile &&
+        _stateOwner != s.user!.id) {
+      _state.detachRealtime();
+      _state = _stateFor(s.user!, s.org!);
+      _stateOwner = s.user!.id;
+      final rt = widget.realtime;
+      if (rt != null) _state.attachRealtime(rt(_state, s));
+    }
+    setState(() {});
+  }
+
+  AppState _stateFor(AuthUser user, OrgChoice org) {
+    if (user.email == demoEmail) return AppState.sample();
+    final state = buildEmptyState(
+      UserProfile(
+          name: user.name,
+          email: user.email,
+          title: user.title,
+          phone: formatPhone(user.phone)),
+      Company(org.name, org.industry, 'Organization',
+          org.name.isEmpty ? '?' : org.name[0].toUpperCase(), Hms.orange),
+    );
+    if (_pendingCode != null) state.joinWorkspace(_pendingCode!);
+    for (final e in _pendingTeammates) {
+      state.inviteToOrg(e, OrgRole.member);
+    }
+    _pendingCode = null;
+    _pendingTeammates = const [];
+    return state;
+  }
+
+  Future<void> _onboard(
+      OrgChoice org, String? code, List<String> teammates) async {
+    if (code != null && !knownInviteCodes.contains(code.toUpperCase())) {
+      throw 'We could not find invite code ${code.toUpperCase()}. Check it with whoever sent it, or leave it empty for now.';
+    }
+    _pendingCode = code;
+    _pendingTeammates = teammates;
+    await widget.session.chooseOrganization(org);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const BracketMark(size: 96),
-            const SizedBox(height: 28),
-            Text(
-              'Hold on.',
-              style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                    color: Palette.paper,
-                    fontWeight: FontWeight.w700,
-                  ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Something is coming.',
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyLarge
-                  ?.copyWith(color: Palette.mist),
-            ),
-          ],
+    final gate = AuthGate(onOnboard: _onboard);
+    return SessionScope(
+      session: widget.session,
+      child: AppScope(
+        state: _state,
+        child: MaterialApp(
+          title: 'HoldMyScope',
+          debugShowCheckedModeBanner: false,
+          theme: buildTheme(),
+          navigatorKey: _nav,
+          builder: (context, child) => Stack(
+            children: [
+              child!,
+              if (widget.session.status == SessionStatus.expired)
+                Overlay(initialEntries: [
+                  OverlayEntry(builder: (_) => const ReauthOverlay()),
+                ]),
+            ],
+          ),
+          home: widget.showSplash ? SplashScreen(next: gate) : gate,
         ),
       ),
     );
   }
 }
 
-/// The [ • ] mark: two orange brackets around a dot.
-class BracketMark extends StatelessWidget {
-  const BracketMark({super.key, this.size = 48});
-  final double size;
+/// Shows sign-in, profile setup, onboarding or the app, depending on the
+/// session. Pushed sign-in pages sit above this and close once it switches.
+class AuthGate extends StatelessWidget {
+  const AuthGate({super.key, required this.onOnboard});
+  final Future<void> Function(OrgChoice, String?, List<String>) onOnboard;
 
   @override
-  Widget build(BuildContext context) => SizedBox.square(
-        dimension: size,
-        child: CustomPaint(painter: _BracketPainter()),
-      );
-}
-
-class _BracketPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width, h = size.height, arm = w * 0.14;
-    final stroke = Paint()
-      ..color = Palette.orange
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.1
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    final top = h * 0.12, bottom = h * 0.88, l = w * 0.1, r = w * 0.9;
-    canvas.drawPath(
-        Path()
-          ..moveTo(l + arm, top)
-          ..lineTo(l, top)
-          ..lineTo(l, bottom)
-          ..lineTo(l + arm, bottom),
-        stroke);
-    canvas.drawPath(
-        Path()
-          ..moveTo(r - arm, top)
-          ..lineTo(r, top)
-          ..lineTo(r, bottom)
-          ..lineTo(r - arm, bottom),
-        stroke);
-    canvas.drawCircle(
-        Offset(w / 2, h / 2), w * 0.09, Paint()..color = Palette.paper);
+  Widget build(BuildContext context) {
+    final s = SessionScope.of(context);
+    return switch (s.status) {
+      SessionStatus.restoring => const Scaffold(
+          backgroundColor: Hms.ink,
+          body: Center(child: CircularProgressIndicator(color: Hms.orange)),
+        ),
+      SessionStatus.signedOut => const WelcomeScreen(),
+      _ when s.needsProfile => const ProfileSetupScreen(),
+      _ when s.needsOrganization => OnboardingScreen(onDone: onOnboard),
+      // Expired keeps the app on screen; the overlay asks to sign in again.
+      _ => const HomeShell(),
+    };
   }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

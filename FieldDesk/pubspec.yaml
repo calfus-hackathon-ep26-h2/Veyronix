@@ -1,17 +1,30 @@
-name: fielddesk
-description: FieldDesk mobile app skeleton.
+name: holdmyscope
+description: HoldMyScope - every promise, every penny, every proof. One platform for every kind of contract.
 publish_to: 'none'
-version: 0.0.1+1
+version: 0.1.0+1
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
 
 dependencies:
+  crypto: ^3.0.6
+  file_picker: ^13.4.1
   flutter:
     sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  google_fonts: ^6.2.1
+  http: ^1.6.0
+  image_picker: ^1.2.4
+  livekit_client: ^2.14.0
+  pdf: ^3.13.1
+  pdfrx: ^3.2.0
+  scrollable_positioned_list: ^0.3.8
+  web_socket_channel: ^3.0.3
 
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
   flutter_lints: ^4.0.0
 
