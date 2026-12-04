@@ -1,0 +1,11 @@
+.venv
+.local
+.env
+.env.*
+!.env.example
+**/__pycache__
+.pytest_cache
+reports
+tests
+docs
+*.pdf

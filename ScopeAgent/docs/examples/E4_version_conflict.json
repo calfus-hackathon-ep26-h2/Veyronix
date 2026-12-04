@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/contracts/analyze",
+    "headers": {
+      "Authorization": "Bearer <AI_SERVICE_TOKEN>",
+      "X-Tenant-ID": "tenant-demo-74f60b",
+      "X-Workspace-ID": "ws-elm-street",
+      "X-Actor-User-ID": "user-dana",
+      "X-Actor-Party-Role": "customer",
+      "X-Correlation-ID": "corr-demo-001",
+      "X-Permissions": "contracts:analyze,contracts:read,contracts:propose_changes,conversations:read,financials:read,amendments:read,amendments:record_decision,inputs:process,jobs:read"
+    },
+    "body": {
+      "contract_id": "ctr-elm-street",
+      "version": {
+        "version_number": 2
+      },
+      "document": {
+        "text": "RESIDENTIAL RENOVATION SERVICES AGREEMENT\n\nThis Residential Renovation Services Agreement (the \"Agreement\") is made on 6 January 2027 between Maple Grove Holdings LLC (the \"Customer\") and BrightBuild Contractors Inc. (the \"Contractor\").\n\n1. DEFINITIONS\n1.1 \"Works\" means the renovation works described in clause 2.\n1.2 \"Final Completion\" means completion of all Works to the reasonable satisfaction o..."
+      }
+    }
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "x-request-id": "3b8b1f7d-af1e-4c75-81f1-20e526fd85ae"
+    },
+    "body": {
+      "error": {
+        "code": "CONFLICT",
+        "message": "Versions after 1 must reference the approved amendment proposal they implement.",
+        "details": null,
+        "request_id": "3b8b1f7d-af1e-4c75-81f1-20e526fd85ae"
+      }
+    }
+  }
+}

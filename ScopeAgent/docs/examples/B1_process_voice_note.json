@@ -1,0 +1,152 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/contracts/input/process",
+    "headers": {
+      "Authorization": "Bearer <AI_SERVICE_TOKEN>",
+      "X-Tenant-ID": "tenant-demo-74f60b",
+      "X-Workspace-ID": "ws-elm-street",
+      "X-Actor-User-ID": "user-dana",
+      "X-Actor-Party-Role": "customer",
+      "X-Correlation-ID": "corr-demo-001",
+      "X-Permissions": "contracts:analyze,contracts:read,contracts:propose_changes,conversations:read,financials:read,amendments:read,amendments:record_decision,inputs:process,jobs:read"
+    },
+    "body": {
+      "contract_id": "ctr-elm-street",
+      "source_type": "voice_note",
+      "external_ref": "backend-msg-5521",
+      "input": {
+        "turns": [
+          {
+            "speaker": "Dana Whitfield",
+            "text": "Hi Omar, it's Dana from Maple Grove.",
+            "start_ms": 0,
+            "end_ms": 3000
+          },
+          {
+            "speaker": "Dana Whitfield",
+            "text": "Thanks for the site visit on Tuesday.",
+            "start_ms": 3200,
+            "end_ms": 6200
+          },
+          {
+            "speaker": "Dana Whitfield",
+            "text": "We would like to add electrical maintenance to the existing scope.",
+            "start_ms": 6400,
+            "end_ms": 9400
+          },
+          "... 4 more"
+        ]
+      },
+      "processing_mode": "sync"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "x-job-id": "023c1ad6-127f-405c-bd68-34e671ed5896",
+      "x-request-id": "748c763c-3277-4324-958f-5f9cc05af735"
+    },
+    "body": {
+      "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+      "source_type": "voice_note",
+      "input_type": "transcript",
+      "contract_id": "ctr-elm-street",
+      "extraction": {
+        "extractor": "transcript.turns",
+        "confidence": 1.0,
+        "page_count": null,
+        "duration_ms": null,
+        "ocr_applied": false,
+        "warnings": [],
+        "segment_count": 7,
+        "character_count": 392
+      },
+      "text_preview": "Hi Omar, it's Dana from Maple Grove.\nThanks for the site visit on Tuesday.\nWe would like to add electrical maintenance to the existing scope.\nPlease extend the delivery deadline by two weeks because the cabinets are delayed.\nAlso, increase the installation price by 15% as we agreed on the call.\nAnd let's remove the additional painting work, we will handle that ourselves.\nSee you on Monday.",
+      "statements": [
+        {
+          "statement_id": "st-001",
+          "text": "Hi Omar, it's Dana from Maple Grove.",
+          "statement_type": "non_contractual",
+          "speaker": "Dana Whitfield",
+          "rationale": "No contractual content.",
+          "evidence": [
+            {
+              "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+              "source_type": "voice_note",
+              "external_ref": null,
+              "quote": "Hi Omar, it's Dana from Maple Grove.",
+              "char_start": 0,
+              "char_end": 36,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": 0,
+              "end_ms": 3000,
+              "speaker": "Dana Whitfield",
+              "validated": true
+            }
+          ],
+          "confidence": 0.85,
+          "detected_by": "rule"
+        },
+        {
+          "statement_id": "st-002",
+          "text": "Thanks for the site visit on Tuesday.",
+          "statement_type": "non_contractual",
+          "speaker": "Dana Whitfield",
+          "rationale": "No contractual content.",
+          "evidence": [
+            {
+              "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+              "source_type": "voice_note",
+              "external_ref": null,
+              "quote": "Thanks for the site visit on Tuesday.",
+              "char_start": 37,
+              "char_end": 74,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": 3200,
+              "end_ms": 6200,
+              "speaker": "Dana Whitfield",
+              "validated": true
+            }
+          ],
+          "confidence": 0.85,
+          "detected_by": "rule"
+        },
+        {
+          "statement_id": "st-003",
+          "text": "We would like to add electrical maintenance to the existing scope.",
+          "statement_type": "proposed_amendment",
+          "speaker": "Dana Whitfield",
+          "rationale": "Requests a change to a contractual term.",
+          "evidence": [
+            {
+              "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+              "source_type": "voice_note",
+              "external_ref": null,
+              "quote": "We would like to add electrical maintenance to the existing scope.",
+              "char_start": 75,
+              "char_end": 141,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": 6400,
+              "end_ms": 9400,
+              "speaker": "Dana Whitfield",
+              "validated": true
+            }
+          ],
+          "confidence": 0.9,
+          "detected_by": "rule"
+        },
+        "... 4 more"
+      ],
+      "financial": null,
+      "indexed_chunks": 4,
+      "security_flags": []
+    }
+  }
+}

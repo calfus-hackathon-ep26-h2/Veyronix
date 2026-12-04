@@ -1,0 +1,163 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/contracts/query",
+    "headers": {
+      "Authorization": "Bearer <AI_SERVICE_TOKEN>",
+      "X-Tenant-ID": "tenant-demo-74f60b",
+      "X-Workspace-ID": "ws-elm-street",
+      "X-Actor-User-ID": "user-dana",
+      "X-Actor-Party-Role": "customer",
+      "X-Correlation-ID": "corr-demo-001",
+      "X-Permissions": "contracts:analyze,contracts:read,contracts:propose_changes,conversations:read,financials:read,amendments:read,amendments:record_decision,inputs:process,jobs:read"
+    },
+    "body": {
+      "contract_id": "ctr-elm-street",
+      "question": "Why did the installation price change from the original contract?"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "x-request-id": "2ab29789-ce8a-494a-8a4e-c2778cd9ed14"
+    },
+    "body": {
+      "answer": "What the records show:\n- The latest approved version is version 1.\n- Version 1, clause 4.2 states: \"4.2 The contract price comprises: demolition $6,500.00; installation price $18,000.00; painting\nworks $9,500.00; flooring $14,000.00.\" [E1]\n- Version 1, clause 4.1 states: \"4.1 The total contract price is $48,000.00.\" [E2]\n- Version 1, clause 8.2 states: \"8.2 Changes exceeding 10% of the contract pr...",
+      "answer_mode": "extractive",
+      "facts": [
+        {
+          "statement": "The latest approved version is version 1.",
+          "kind": "version",
+          "evidence_ids": []
+        },
+        {
+          "statement": "Version 1, clause 4.2 states: \"4.2 The contract price comprises: demolition $6,500.00; installation price $18,000.00; painting\nworks $9,500.00; flooring $14,000.00.\"",
+          "kind": "contract_clause",
+          "evidence_ids": [
+            "e4a35fe9-38c5-4576-835c-1d9c02fea5d9"
+          ]
+        },
+        {
+          "statement": "Version 1, clause 4.1 states: \"4.1 The total contract price is $48,000.00.\"",
+          "kind": "contract_clause",
+          "evidence_ids": [
+            "942a28e2-cb21-472b-a66b-ed6be6666b5a"
+          ]
+        },
+        "... 5 more"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "e4a35fe9-38c5-4576-835c-1d9c02fea5d9",
+          "domain": "contract",
+          "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+          "source_type": "contract",
+          "external_ref": null,
+          "text": "Clause 4.2 - Contract Price And Payment\n4.2 The contract price comprises: demolition $6,500.00; installation price $18,000.00; painting\nworks $9,500.00; flooring $14,000.00.",
+          "quote": "4.2 The contract price comprises: demolition $6,500.00; installation price $18,000.00; painting\nworks $9,500.00; flooring $14,000.00.",
+          "char_start": 1092,
+          "char_end": 1225,
+          "derived": false,
+          "score": 1000.0,
+          "score_breakdown": {
+            "relational": 1.0
+          },
+          "page_number": 1,
+          "clause_id": "cl-4.2",
+          "clause_number": "4.2",
+          "contract_version_number": 1,
+          "start_ms": null,
+          "speaker": null,
+          "created_at": "2026-12-04T13:55:06.240328+05:30"
+        },
+        {
+          "evidence_id": "942a28e2-cb21-472b-a66b-ed6be6666b5a",
+          "domain": "contract",
+          "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+          "source_type": "contract",
+          "external_ref": null,
+          "text": "Clause 4.1 - Contract Price And Payment\n4.1 The total contract price is $48,000.00.",
+          "quote": "4.1 The total contract price is $48,000.00.",
+          "char_start": 1048,
+          "char_end": 1091,
+          "derived": false,
+          "score": 1000.0,
+          "score_breakdown": {
+            "relational": 1.0
+          },
+          "page_number": 1,
+          "clause_id": "cl-4.1",
+          "clause_number": "4.1",
+          "contract_version_number": 1,
+          "start_ms": null,
+          "speaker": null,
+          "created_at": "2026-12-04T13:55:06.240328+05:30"
+        },
+        {
+          "evidence_id": "d73ce47d-34bb-4f66-b19b-fbdf9515ff21",
+          "domain": "contract",
+          "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+          "source_type": "contract",
+          "external_ref": null,
+          "text": "Clause 8.2 - Change Management\n8.2 Changes exceeding 10% of the contract price also require approval by the Customer's project\ndirector.",
+          "quote": "8.2 Changes exceeding 10% of the contract price also require approval by the Customer's project\ndirector.",
+          "char_start": 2263,
+          "char_end": 2368,
+          "derived": false,
+          "score": 1000.0,
+          "score_breakdown": {
+            "relational": 1.0
+          },
+          "page_number": 2,
+          "clause_id": "cl-8.2",
+          "clause_number": "8.2",
+          "contract_version_number": 1,
+          "start_ms": null,
+          "speaker": null,
+          "created_at": "2026-12-04T13:55:06.240328+05:30"
+        },
+        "... 10 more"
+      ],
+      "citations": [
+        {
+          "evidence_id": "135bccb5-72ec-45ab-b2fb-f8c267a7823b",
+          "valid": true
+        },
+        {
+          "evidence_id": "147c54dc-6da7-4a73-883a-5a6090785c06",
+          "valid": true
+        },
+        {
+          "evidence_id": "15ccf948-5358-4f9c-aca4-7ad126d80a5a",
+          "valid": true
+        },
+        "... 10 more"
+      ],
+      "unsupported_claims": [],
+      "plan": {
+        "question": "Why did the installation price change from the original contract?",
+        "domains": [
+          "contract",
+          "amendment"
+        ],
+        "denied_domains": [],
+        "named_domains": [
+          "amendment"
+        ],
+        "temporal_scope": "all_versions",
+        "version_number": null,
+        "key_terms": [
+          "install",
+          "price"
+        ],
+        "relational_steps": [
+          "resolve contract within tenant/workspace",
+          "load all approved versions in order",
+          "load proposals for the contract with approval status and resulting versions"
+        ],
+        "rationale": "Domains ['contract', 'amendment'] selected from question cues; temporal scope all_versions."
+      },
+      "latency_ms": 9.1
+    }
+  }
+}

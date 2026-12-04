@@ -1,0 +1,81 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/contracts/input/process",
+    "headers": {
+      "Authorization": "Bearer <AI_SERVICE_TOKEN>",
+      "X-Tenant-ID": "tenant-demo-74f60b",
+      "X-Workspace-ID": "ws-elm-street",
+      "X-Actor-User-ID": "user-dana",
+      "X-Actor-Party-Role": "customer",
+      "X-Correlation-ID": "corr-demo-001",
+      "X-Permissions": "contracts:analyze,contracts:read,contracts:propose_changes,conversations:read,financials:read,amendments:read,amendments:record_decision,inputs:process,jobs:read"
+    },
+    "body": {
+      "contract_id": "ctr-elm-street",
+      "source_type": "quotation",
+      "input": {
+        "text": "REVISED QUOTATION Q-2027-014\nBrightBuild Contractors Inc.\nCustomer: Maple Grove Holdings LLC\nDate: 20 February 2027\nProject: Kitchen renovation, 14 Elm Street\n\nLine items:\n1. Installation of kitchen cabinets, countertops and fixtures - $20,700.00\n2. Electrical maintenance and rewiring of kitchen circuits - $3,200.00\n3. Flooring replacement in two bedrooms - $14,000.00\n\nSubtotal: $37,900.00\nTax (8%..."
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "x-job-id": "a6976a73-7421-45c9-b3b8-27a3851f5c98",
+      "x-request-id": "15f168b0-35c6-4678-b121-7ad1a3f179b7"
+    },
+    "body": {
+      "source_id": "5a7c3569-522a-4bef-84f7-66035b11d91f",
+      "source_type": "quotation",
+      "input_type": "text",
+      "contract_id": "ctr-elm-street",
+      "extraction": {
+        "extractor": "text.plain",
+        "confidence": 1.0,
+        "page_count": null,
+        "duration_ms": null,
+        "ocr_applied": false,
+        "warnings": [],
+        "segment_count": 13,
+        "character_count": 447
+      },
+      "text_preview": "REVISED QUOTATION Q-2027-014\nBrightBuild Contractors Inc.\nCustomer: Maple Grove Holdings LLC\nDate: 20 February 2027\nProject: Kitchen renovation, 14 Elm Street\nLine items:\n1. Installation of kitchen cabinets, countertops and fixtures - $20,700.00\n2. Electrical maintenance and rewiring of kitchen circuits - $3,200.00\n3. Flooring replacement in two bedrooms - $14,000.00\nSubtotal: $37,900.00\nTax (8%):...",
+      "statements": [],
+      "financial": {
+        "doc_type": "quotation",
+        "document_number": "Q-2027-014",
+        "currency": "USD",
+        "subtotal": "37900.00",
+        "tax": "3032.00",
+        "total": "40932.00",
+        "line_items": [
+          {
+            "line_no": 1,
+            "description": "Installation of kitchen cabinets, countertops and fixtures",
+            "amount": "20700.00",
+            "currency": "USD"
+          },
+          {
+            "line_no": 2,
+            "description": "Electrical maintenance and rewiring of kitchen circuits",
+            "amount": "3200.00",
+            "currency": "USD"
+          },
+          {
+            "line_no": 3,
+            "description": "Flooring replacement in two bedrooms",
+            "amount": "14000.00",
+            "currency": "USD"
+          }
+        ],
+        "discrepancies": [
+          "'Electrical maintenance and rewiring of kitchen circuits' is quoted but 'Electrical maintenance' is excluded by clause 3.1 of version 1."
+        ],
+        "warnings": []
+      },
+      "indexed_chunks": 4,
+      "security_flags": []
+    }
+  }
+}

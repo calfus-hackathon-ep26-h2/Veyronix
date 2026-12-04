@@ -1,0 +1,257 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/contracts/changes/propose",
+    "headers": {
+      "Authorization": "Bearer <AI_SERVICE_TOKEN>",
+      "X-Tenant-ID": "tenant-demo-74f60b",
+      "X-Workspace-ID": "ws-elm-street",
+      "X-Actor-User-ID": "user-dana",
+      "X-Actor-Party-Role": "customer",
+      "X-Correlation-ID": "corr-demo-001",
+      "X-Permissions": "contracts:analyze,contracts:read,contracts:propose_changes,conversations:read,financials:read,amendments:read,amendments:record_decision,inputs:process,jobs:read"
+    },
+    "body": {
+      "contract_id": "ctr-elm-street",
+      "input": {
+        "text": "Could we also add a 5% discount on flooring if we pay early?"
+      },
+      "source_type": "message"
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "x-job-id": "9a2ed444-2e3d-47de-a92a-ffa1320fc136",
+      "x-request-id": "63a25083-ca01-4284-9e68-2fcc43c823cc"
+    },
+    "body": {
+      "proposal_id": "b33fa7f5-01d1-44e8-a435-3ea0b5702de3",
+      "contract_id": "ctr-elm-street",
+      "base_version_number": 1,
+      "status": "proposed",
+      "source_id": "d976a1d8-ba91-4458-bacc-bf813a9e8bcf",
+      "statements": [
+        {
+          "statement_id": "st-001",
+          "text": "Could we also add a 5% discount on flooring if we pay early?",
+          "statement_type": "proposed_amendment",
+          "speaker": null,
+          "rationale": "Requests a change to a contractual term (tentatively).",
+          "evidence": [
+            {
+              "source_id": "d976a1d8-ba91-4458-bacc-bf813a9e8bcf",
+              "source_type": "message",
+              "external_ref": null,
+              "quote": "Could we also add a 5% discount on flooring if we pay early?",
+              "char_start": 0,
+              "char_end": 60,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.7,
+          "detected_by": "rule"
+        }
+      ],
+      "changes": [
+        {
+          "change_id": "chg-001",
+          "contract_id": "ctr-elm-street",
+          "base_version_number": 1,
+          "original_clause_id": "cl-4.2",
+          "original_clause_number": "4.2",
+          "original_clause_text": "4.2 The contract price comprises: demolition $6,500.00; installation price $18,000.00; painting\nworks $9,500.00; flooring $14,000.00.",
+          "proposed_clause_text": "4.2 The contract price comprises: demolition $6,500.00; installation price $18,000.00; painting\nworks $9,500.00; flooring $13,300.00.",
+          "change_type": "decrease_amount",
+          "summary": "Flooring changes from $14,000.00 to $13,300.00 (-700.00 USD).",
+          "reason": "conditional: if we pay early",
+          "supporting_evidence": [
+            {
+              "source_id": "d976a1d8-ba91-4458-bacc-bf813a9e8bcf",
+              "source_type": "message",
+              "external_ref": null,
+              "quote": "Could we also add a 5% discount on flooring if we pay early?",
+              "char_start": 0,
+              "char_end": 60,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            },
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "4.2 The contract price comprises: demolition $6,500.00; installation price $18,000.00; painting\nworks $9,500.00; flooring $14,000.00.",
+              "char_start": 1092,
+              "char_end": 1225,
+              "page_number": 1,
+              "clause_id": "cl-4.2",
+              "clause_number": "4.2",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "financial_impact": {
+            "currency": "USD",
+            "existing_amount": "14000.00",
+            "proposed_amount": "13300.00",
+            "delta": "-700.00",
+            "delta_percent": "-5.00",
+            "contract_value_before": "48000.00",
+            "contract_value_after": "47300.00",
+            "significant": false,
+            "basis": "deterministic arithmetic on the contract amount"
+          },
+          "timeline_impact": null,
+          "downstream_effects": [
+            "Clause 4.1 total contract price changes from $48,000.00 to $47,300.00."
+          ],
+          "affected_parties": [
+            "Maple Grove Holdings LLC",
+            "BrightBuild Contractors Inc."
+          ],
+          "approval_requirements": [
+            {
+              "party_role": "customer",
+              "party_name": "Maple Grove Holdings LLC",
+              "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+              "evidence": []
+            },
+            {
+              "party_role": "vendor",
+              "party_name": "BrightBuild Contractors Inc.",
+              "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+              "evidence": []
+            }
+          ],
+          "issues": [
+            {
+              "kind": "missing_information",
+              "message": "The request is conditional (if we pay early); the condition must be agreed and drafted explicitly.",
+              "evidence": []
+            }
+          ],
+          "confidence": 0.55,
+          "consolidated_clause_text": "4.2 The contract price comprises: demolition $6,500.00; installation price $18,000.00; painting\nworks $9,500.00; flooring $13,300.00.",
+          "related_change_ids": [],
+          "drafting_method": "deterministic_substitution",
+          "validation_checks": [
+            "draft differs from original",
+            "only the requested values changed",
+            "clause number preserved"
+          ],
+          "ready_for_approval": false
+        },
+        {
+          "change_id": "chg-002",
+          "contract_id": "ctr-elm-street",
+          "base_version_number": 1,
+          "original_clause_id": "cl-4.1",
+          "original_clause_number": "4.1",
+          "original_clause_text": "4.1 The total contract price is $48,000.00.",
+          "proposed_clause_text": "4.1 The total contract price is $47,300.00.",
+          "change_type": "decrease_amount",
+          "summary": "Consequential: total contract price changes from $48,000.00 to $47,300.00.",
+          "reason": "conditional: if we pay early",
+          "supporting_evidence": [
+            {
+              "source_id": "d976a1d8-ba91-4458-bacc-bf813a9e8bcf",
+              "source_type": "message",
+              "external_ref": null,
+              "quote": "Could we also add a 5% discount on flooring if we pay early?",
+              "char_start": 0,
+              "char_end": 60,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            },
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "4.1 The total contract price is $48,000.00.",
+              "char_start": 1048,
+              "char_end": 1091,
+              "page_number": 1,
+              "clause_id": "cl-4.1",
+              "clause_number": "4.1",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "financial_impact": null,
+          "timeline_impact": null,
+          "downstream_effects": [],
+          "affected_parties": [
+            "Maple Grove Holdings LLC",
+            "BrightBuild Contractors Inc."
+          ],
+          "approval_requirements": [
+            {
+              "party_role": "customer",
+              "party_name": "Maple Grove Holdings LLC",
+              "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+              "evidence": []
+            },
+            {
+              "party_role": "vendor",
+              "party_name": "BrightBuild Contractors Inc.",
+              "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+              "evidence": []
+            }
+          ],
+          "issues": [],
+          "confidence": 0.55,
+          "consolidated_clause_text": "4.1 The total contract price is $47,300.00.",
+          "related_change_ids": [],
+          "drafting_method": "deterministic_substitution",
+          "validation_checks": [
+            "draft differs from original",
+            "only the requested values changed",
+            "clause number preserved"
+          ],
+          "ready_for_approval": false
+        }
+      ],
+      "non_actionable_statements": [],
+      "requires_approval_from": [
+        {
+          "party_role": "customer",
+          "party_name": "Maple Grove Holdings LLC",
+          "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+          "evidence": []
+        },
+        {
+          "party_role": "vendor",
+          "party_name": "BrightBuild Contractors Inc.",
+          "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+          "evidence": []
+        }
+      ],
+      "issues": [],
+      "total_financial_delta": "-700.00",
+      "currency": "USD",
+      "analysis_mode": "deterministic",
+      "created_at": "2026-12-04T08:25:06.415748Z",
+      "disclaimer": "AI-generated proposal. It does not modify the contract. Only the backend approval workflow can create a new approved contract version."
+    }
+  }
+}

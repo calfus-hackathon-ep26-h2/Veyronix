@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/contracts/analyze",
+    "headers": {
+      "Authorization": "Bearer <AI_SERVICE_TOKEN>",
+      "X-Tenant-ID": "tenant-demo-74f60b",
+      "X-Workspace-ID": "ws-elm-street",
+      "X-Actor-User-ID": "user-dana",
+      "X-Actor-Party-Role": "customer",
+      "X-Correlation-ID": "corr-demo-001",
+      "X-Permissions": "contracts:analyze,contracts:read,contracts:propose_changes,conversations:read,financials:read,amendments:read,amendments:record_decision,inputs:process,jobs:read",
+      "Idempotency-Key": "upload-ctr-async-demo-v1"
+    },
+    "body": {
+      "contract_id": "ctr-async-demo",
+      "processing_mode": "async",
+      "version": {
+        "version_number": 1
+      },
+      "document": {
+        "content_base64": "JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0NvbnRlbnRzIDggMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgNyAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAg...",
+        "filename": "contract.pdf"
+      }
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "location": "/api/v1/jobs/3b51fd5a-581c-4144-8c65-529f059ee663",
+      "x-job-id": "3b51fd5a-581c-4144-8c65-529f059ee663",
+      "x-request-id": "f05e774f-0d31-4c71-a024-efe6243fda27"
+    },
+    "body": {
+      "job_id": "3b51fd5a-581c-4144-8c65-529f059ee663",
+      "status": "queued",
+      "job_type": "contract_analysis",
+      "status_url": "/api/v1/jobs/3b51fd5a-581c-4144-8c65-529f059ee663"
+    }
+  }
+}

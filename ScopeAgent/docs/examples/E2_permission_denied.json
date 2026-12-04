@@ -1,0 +1,39 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/contracts/changes/propose",
+    "headers": {
+      "Authorization": "Bearer <AI_SERVICE_TOKEN>",
+      "X-Tenant-ID": "tenant-demo-74f60b",
+      "X-Workspace-ID": "ws-elm-street",
+      "X-Actor-User-ID": "user-dana",
+      "X-Actor-Party-Role": "customer",
+      "X-Correlation-ID": "corr-demo-001",
+      "X-Permissions": "contracts:read"
+    },
+    "body": {
+      "contract_id": "ctr-elm-street",
+      "input": {
+        "text": "Increase the deposit by 5%."
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "x-request-id": "fe456b82-3f36-4d28-b099-25e94fc2001e"
+    },
+    "body": {
+      "error": {
+        "code": "PERMISSION_DENIED",
+        "message": "The actor lacks the permissions required for this operation.",
+        "details": {
+          "missing_permissions": [
+            "contracts:propose_changes"
+          ]
+        },
+        "request_id": "fe456b82-3f36-4d28-b099-25e94fc2001e"
+      }
+    }
+  }
+}

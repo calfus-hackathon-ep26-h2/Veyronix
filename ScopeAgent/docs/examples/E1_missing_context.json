@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/contracts/ctr-elm-street/analysis",
+    "headers": {
+      "Authorization": "Bearer <AI_SERVICE_TOKEN>",
+      "X-Workspace-ID": "ws-elm-street",
+      "X-Actor-User-ID": "user-dana",
+      "X-Actor-Party-Role": "customer",
+      "X-Correlation-ID": "corr-demo-001",
+      "X-Permissions": "contracts:analyze,contracts:read,contracts:propose_changes,conversations:read,financials:read,amendments:read,amendments:record_decision,inputs:process,jobs:read"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "x-request-id": "e85b1339-537e-4a40-944a-96ef6193a50a"
+    },
+    "body": {
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Missing or malformed trusted context header for X-Tenant-ID.",
+        "details": {
+          "field": "X-Tenant-ID"
+        },
+        "request_id": "e85b1339-537e-4a40-944a-96ef6193a50a"
+      }
+    }
+  }
+}

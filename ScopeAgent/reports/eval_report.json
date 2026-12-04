@@ -1,0 +1,195 @@
+{
+  "tenant": "eval-ec6ee4bc",
+  "extraction": {
+    "accuracy": 1.0,
+    "checks": 41,
+    "failed": [],
+    "false_risks_on_clean_contract": 0
+  },
+  "amendments": {
+    "accuracy": 1.0,
+    "checks": 18,
+    "failed": []
+  },
+  "retrieval": {
+    "k": 5,
+    "questions": 12,
+    "mean_precision_at_k": 0.4111,
+    "mean_recall_at_k": 0.9167,
+    "mrr": 0.8778,
+    "per_question": [
+      {
+        "question": "What is the installation price?",
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "top": [
+          "4.2",
+          "4.1",
+          "4.4"
+        ]
+      },
+      {
+        "question": "When is the deadline for final completion of the works?",
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 0.3333,
+        "top": [
+          "1.2",
+          "6.1",
+          "5.4"
+        ]
+      },
+      {
+        "question": "What happens if the contractor finishes late?",
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "top": [
+          "6.1",
+          "7.1",
+          null
+        ]
+      },
+      {
+        "question": "How can either party end the agreement?",
+        "precision_at_k": 0.2,
+        "recall_at_k": 0.5,
+        "reciprocal_rank": 1.0,
+        "top": [
+          "9.1",
+          null,
+          "11.1"
+        ]
+      },
+      {
+        "question": "How long is workmanship guaranteed?",
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "top": [
+          "7.1",
+          "7.2"
+        ]
+      },
+      {
+        "question": "Which work is not included in the scope?",
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 0.2,
+        "top": [
+          "2.3",
+          "2.1",
+          "2.2"
+        ]
+      },
+      {
+        "question": "Who must sign off on a change order?",
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "top": [
+          "8.1",
+          "8.2",
+          null
+        ]
+      },
+      {
+        "question": "Which state's law governs the agreement?",
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "top": [
+          "11.1",
+          null,
+          "3.1"
+        ]
+      },
+      {
+        "question": "How are disagreements between the parties settled?",
+        "precision_at_k": 0.3333,
+        "recall_at_k": 0.5,
+        "reciprocal_rank": 1.0,
+        "top": [
+          "10.1",
+          "8.1",
+          "9.1"
+        ]
+      },
+      {
+        "question": "Within how many days must invoices be paid?",
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "top": [
+          "4.6",
+          "4.4",
+          "9.1"
+        ]
+      },
+      {
+        "question": "What did the customer say in the voice note about the delivery deadline?",
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "top": [
+          "voice_note",
+          "voice_note",
+          "voice_note"
+        ]
+      },
+      {
+        "question": "What does the revised quotation charge for electrical maintenance?",
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "top": [
+          "quotation",
+          "quotation",
+          "quotation"
+        ]
+      }
+    ]
+  },
+  "citations": {
+    "verbatim_quote_rate": 1.0,
+    "quotes_checked": 122,
+    "citations_marked_valid": 1.0
+  },
+  "hallucination": {
+    "unsupported_number_rate": 0.0,
+    "numbers_checked": 15,
+    "note": "Share of numbers in answers that appear in none of the cited evidence."
+  },
+  "latency": {
+    "analyze": {
+      "n": 2,
+      "p50_ms": 49.9,
+      "p95_ms": 79.6,
+      "max_ms": 79.6
+    },
+    "input_process": {
+      "n": 2,
+      "p50_ms": 8.5,
+      "p95_ms": 8.6,
+      "max_ms": 8.6
+    },
+    "propose": {
+      "n": 1,
+      "p50_ms": 27.5,
+      "p95_ms": 27.5,
+      "max_ms": 27.5
+    },
+    "query": {
+      "n": 12,
+      "p50_ms": 5.2,
+      "p95_ms": 9.1,
+      "max_ms": 9.1
+    }
+  },
+  "cost": {
+    "llm_calls": 0,
+    "estimated_usd": 0.0,
+    "note": "Deterministic mode (LLM_PROVIDER=none). With an LLM, cost = input+output tokens x provider price; see the architecture guide, section 'Cost'."
+  }
+}

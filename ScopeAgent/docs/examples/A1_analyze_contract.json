@@ -1,0 +1,1128 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/contracts/analyze",
+    "headers": {
+      "Authorization": "Bearer <AI_SERVICE_TOKEN>",
+      "X-Tenant-ID": "tenant-demo-74f60b",
+      "X-Workspace-ID": "ws-elm-street",
+      "X-Actor-User-ID": "user-dana",
+      "X-Actor-Party-Role": "customer",
+      "X-Correlation-ID": "corr-demo-001",
+      "X-Permissions": "contracts:analyze,contracts:read,contracts:propose_changes,conversations:read,financials:read,amendments:read,amendments:record_decision,inputs:process,jobs:read"
+    },
+    "body": {
+      "contract_id": "ctr-elm-street",
+      "title": "Residential Renovation Services Agreement",
+      "external_ref": "backend-doc-8812",
+      "processing_mode": "sync",
+      "version": {
+        "version_number": 1,
+        "backend_version_ref": "backend-ver-1"
+      },
+      "document": {
+        "content_base64": "JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0NvbnRlbnRzIDggMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgNyAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAg...",
+        "filename": "renovation-agreement.pdf"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "x-job-id": "0e2892dc-f54b-4bdd-8cbb-9fe929524aa6",
+      "x-request-id": "7dfd3df8-4c32-4ef8-8cac-24c13d3eec1e"
+    },
+    "body": {
+      "analysis_id": "b93ca06b-34da-4c1e-b5a9-5213fb56ca1a",
+      "contract_id": "ctr-elm-street",
+      "contract_version_id": "6db0f7ad-8dd8-49f5-94b6-5d60c0108803",
+      "version_number": 1,
+      "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+      "summary": "Residential Renovation Services Agreement is a construction services agreement between Maple Grove Holdings LLC (customer) and BrightBuild Contractors Inc. (vendor), dated 6 January 2027. The stated contract value is 48,000.00 USD. Work starts 15 January 2027 and must be completed by 30 April 2027. 8 potential issues were flagged (2 high severity) for human review.",
+      "metadata": {
+        "title": "Residential Renovation Services Agreement",
+        "contract_type": "construction_services",
+        "contract_type_confidence": 0.933,
+        "effective_date": "2027-01-06",
+        "completion_date": "2027-04-30",
+        "currency": "USD",
+        "contract_value": "48000.00",
+        "governing_law": "State of California",
+        "page_count": 2,
+        "clause_count": 29,
+        "word_count": 487
+      },
+      "parties": [
+        {
+          "name": "Maple Grove Holdings LLC",
+          "role": "customer",
+          "defined_as": "Customer",
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "Maple Grove Holdings LLC (the \"Customer\"",
+              "char_start": 141,
+              "char_end": 181,
+              "page_number": 1,
+              "clause_id": "cl-preamble",
+              "clause_number": null,
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.95
+        },
+        {
+          "name": "BrightBuild Contractors Inc.",
+          "role": "vendor",
+          "defined_as": "Contractor",
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "BrightBuild Contractors Inc. (the\n\"Contractor\"",
+              "char_start": 187,
+              "char_end": 233,
+              "page_number": 1,
+              "clause_id": "cl-preamble",
+              "clause_number": null,
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "clauses": [
+        {
+          "clause_id": "cl-preamble",
+          "number": null,
+          "heading": "Preamble",
+          "category": "parties",
+          "secondary_categories": [],
+          "parent_number": null,
+          "text": "This Residential Renovation Services Agreement (the \"Agreement\") is made on 6 January 2027\nbetween Maple Grove Holdings LLC (the \"Customer\") and BrightBuild Contractors Inc. (the\n\"Contractor\").",
+          "page_start": 1,
+          "page_end": 1,
+          "char_start": 42,
+          "char_end": 235,
+          "classification_confidence": 0.879
+        },
+        {
+          "clause_id": "cl-1.1",
+          "number": "1.1",
+          "heading": "Definitions",
+          "category": "definitions",
+          "secondary_categories": [],
+          "parent_number": "1",
+          "text": "1.1 \"Works\" means the renovation works described in clause 2.",
+          "page_start": 1,
+          "page_end": 1,
+          "char_start": 251,
+          "char_end": 312,
+          "classification_confidence": 0.85
+        },
+        {
+          "clause_id": "cl-1.2",
+          "number": "1.2",
+          "heading": "Definitions",
+          "category": "definitions",
+          "secondary_categories": [],
+          "parent_number": "1",
+          "text": "1.2 \"Final Completion\" means completion of all Works to the reasonable satisfaction of the\nCustomer.",
+          "page_start": 1,
+          "page_end": 1,
+          "char_start": 313,
+          "char_end": 413,
+          "classification_confidence": 0.894
+        },
+        "... 26 more"
+      ],
+      "obligations": [
+        {
+          "party_role": "vendor",
+          "description": "The Contractor shall perform the following Works at 14 Elm Street, Springfield:",
+          "clause_id": "cl-2.1",
+          "due": null,
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "The Contractor shall perform the following Works at 14 Elm Street, Springfield:",
+              "char_start": 435,
+              "char_end": 514,
+              "page_number": 1,
+              "clause_id": "cl-2.1",
+              "clause_number": "2.1",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.85
+        },
+        {
+          "party_role": "vendor",
+          "description": "The Contractor shall deliver a completion certificate and as-built drawings in a format to",
+          "clause_id": "cl-2.2",
+          "due": null,
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "The Contractor shall deliver a completion certificate and as-built drawings in a format to",
+              "char_start": 708,
+              "char_end": 798,
+              "page_number": 1,
+              "clause_id": "cl-2.2",
+              "clause_number": "2.2",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.85
+        },
+        {
+          "party_role": "customer",
+          "description": "The Customer shall provide site access between 8:00 and 18:00 on working days.",
+          "clause_id": "cl-2.3",
+          "due": null,
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "The Customer shall provide site access between 8:00 and 18:00 on working days.",
+              "char_start": 814,
+              "char_end": 892,
+              "page_number": 1,
+              "clause_id": "cl-2.3",
+              "clause_number": "2.3",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.85
+        },
+        "... 10 more"
+      ],
+      "deadlines": [
+        {
+          "description": "The Customer shall pay each invoice within 30 days of receipt.",
+          "kind": "payment_due",
+          "due_date": null,
+          "relative_days": 30,
+          "clause_id": "cl-4.4",
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "The Customer shall pay each invoice within 30 days of receipt.",
+              "char_start": 1341,
+              "char_end": 1403,
+              "page_number": 1,
+              "clause_id": "cl-4.4",
+              "clause_number": "4.4",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.85
+        },
+        {
+          "description": "All invoices shall be paid within 45 days of the invoice date.",
+          "kind": "payment_due",
+          "due_date": null,
+          "relative_days": 45,
+          "clause_id": "cl-4.6",
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "All invoices shall be paid within 45 days of the invoice date.",
+              "char_start": 1450,
+              "char_end": 1512,
+              "page_number": 1,
+              "clause_id": "cl-4.6",
+              "clause_number": "4.6",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.85
+        },
+        {
+          "description": "The Works shall commence on 15 January 2027.",
+          "kind": "start",
+          "due_date": "2027-01-15",
+          "relative_days": null,
+          "clause_id": "cl-5.1",
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "The Works shall commence on 15 January 2027.",
+              "char_start": 1529,
+              "char_end": 1573,
+              "page_number": 1,
+              "clause_id": "cl-5.1",
+              "clause_number": "5.1",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.92
+        },
+        "... 4 more"
+      ],
+      "financial_terms": [
+        {
+          "term_type": "contract_value",
+          "description": "The total contract price is $48,000.00.",
+          "amount": "48000.00",
+          "currency": "USD",
+          "percentage": null,
+          "clause_id": "cl-4.1",
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "The total contract price is $48,000.00.",
+              "char_start": 1052,
+              "char_end": 1091,
+              "page_number": 1,
+              "clause_id": "cl-4.1",
+              "clause_number": "4.1",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.92
+        },
+        {
+          "term_type": "line_item",
+          "description": "demolition",
+          "amount": "6500.00",
+          "currency": "USD",
+          "percentage": null,
+          "clause_id": "cl-4.2",
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "demolition $6,500.00",
+              "char_start": 1126,
+              "char_end": 1146,
+              "page_number": 1,
+              "clause_id": "cl-4.2",
+              "clause_number": "4.2",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.88
+        },
+        {
+          "term_type": "line_item",
+          "description": "installation price",
+          "amount": "18000.00",
+          "currency": "USD",
+          "percentage": null,
+          "clause_id": "cl-4.2",
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "installation price $18,000.00",
+              "char_start": 1148,
+              "char_end": 1177,
+              "page_number": 1,
+              "clause_id": "cl-4.2",
+              "clause_number": "4.2",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.88
+        },
+        "... 6 more"
+      ],
+      "key_terms": {
+        "scope_of_work": [
+          {
+            "summary": "demolition of the existing kitchen",
+            "clause_id": "cl-2.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "demolition of the existing kitchen",
+                "char_start": 519,
+                "char_end": 553,
+                "page_number": 1,
+                "clause_id": "cl-2.1",
+                "clause_number": "2.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "summary": "installation of kitchen cabinets, countertops and fixtures",
+            "clause_id": "cl-2.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "installation of kitchen cabinets, countertops and fixtures",
+                "char_start": 559,
+                "char_end": 617,
+                "page_number": 1,
+                "clause_id": "cl-2.1",
+                "clause_number": "2.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "summary": "interior painting of all living areas",
+            "clause_id": "cl-2.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "interior painting of all living areas",
+                "char_start": 623,
+                "char_end": 660,
+                "page_number": 1,
+                "clause_id": "cl-2.1",
+                "clause_number": "2.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.9
+          },
+          "... 1 more"
+        ],
+        "deliverables": [
+          {
+            "summary": "The Contractor shall deliver a completion certificate and as-built drawings in a format to",
+            "clause_id": "cl-2.2",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "The Contractor shall deliver a completion certificate and as-built drawings in a format to\nbe agreed.",
+                "char_start": 708,
+                "char_end": 809,
+                "page_number": 1,
+                "clause_id": "cl-2.2",
+                "clause_number": "2.2",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.765
+          }
+        ],
+        "exclusions": [
+          {
+            "summary": "Electrical maintenance",
+            "clause_id": "cl-3.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "Electrical maintenance",
+                "char_start": 911,
+                "char_end": 933,
+                "page_number": 1,
+                "clause_id": "cl-3.1",
+                "clause_number": "3.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.88
+          },
+          {
+            "summary": "plumbing relocation",
+            "clause_id": "cl-3.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "plumbing relocation",
+                "char_start": 935,
+                "char_end": 954,
+                "page_number": 1,
+                "clause_id": "cl-3.1",
+                "clause_number": "3.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.88
+          },
+          {
+            "summary": "landscaping",
+            "clause_id": "cl-3.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "landscaping",
+                "char_start": 959,
+                "char_end": 970,
+                "page_number": 1,
+                "clause_id": "cl-3.1",
+                "clause_number": "3.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.88
+          }
+        ],
+        "responsibilities": [
+          {
+            "summary": "The Customer shall provide site access between 8:00 and 18:00 on working days.",
+            "clause_id": "cl-2.3",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "The Customer shall provide site access between 8:00 and 18:00 on working days.",
+                "char_start": 814,
+                "char_end": 892,
+                "page_number": 1,
+                "clause_id": "cl-2.3",
+                "clause_number": "2.3",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.736
+          }
+        ],
+        "payment_terms": [
+          {
+            "summary": "The total contract price is $48,000.00.",
+            "clause_id": "cl-4.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "The total contract price is $48,000.00.",
+                "char_start": 1052,
+                "char_end": 1091,
+                "page_number": 1,
+                "clause_id": "cl-4.1",
+                "clause_number": "4.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.767
+          },
+          {
+            "summary": "The contract price comprises: demolition $6,500.00;",
+            "clause_id": "cl-4.2",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "The contract price comprises: demolition $6,500.00; installation price $18,000.00; painting\nworks $9,500.00; flooring $14,000.00.",
+                "char_start": 1096,
+                "char_end": 1225,
+                "page_number": 1,
+                "clause_id": "cl-4.2",
+                "clause_number": "4.2",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.747
+          },
+          {
+            "summary": "Payment schedule: 20% deposit upon signing;",
+            "clause_id": "cl-4.3",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "Payment schedule: 20% deposit upon signing; 50% upon completion of Milestone 2; 30% upon\nFinal Completion.",
+                "char_start": 1230,
+                "char_end": 1336,
+                "page_number": 1,
+                "clause_id": "cl-4.3",
+                "clause_number": "4.3",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.811
+          },
+          "... 3 more"
+        ],
+        "penalties": [
+          {
+            "summary": "If the Contractor fails to achieve Final Completion by the delivery deadline, the",
+            "clause_id": "cl-6.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "If the Contractor fails to achieve Final Completion by the delivery deadline, the\nContractor shall pay liquidated damages of $250.00 per day, capped at 10% of the contract\nprice.",
+                "char_start": 1792,
+                "char_end": 1970,
+                "page_number": 2,
+                "clause_id": "cl-6.1",
+                "clause_number": "6.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.814
+          }
+        ],
+        "termination": [
+          {
+            "summary": "Either party may terminate this Agreement for material breach by giving 14 days' written",
+            "clause_id": "cl-9.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "Either party may terminate this Agreement for material breach by giving 14 days' written\nnotice if the breach is not remedied within that period.",
+                "char_start": 2388,
+                "char_end": 2533,
+                "page_number": 2,
+                "clause_id": "cl-9.1",
+                "clause_number": "9.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "summary": "The Customer may terminate this Agreement for convenience by giving 30 days' written",
+            "clause_id": "cl-9.2",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "The Customer may terminate this Agreement for convenience by giving 30 days' written\nnotice.",
+                "char_start": 2538,
+                "char_end": 2630,
+                "page_number": 2,
+                "clause_id": "cl-9.2",
+                "clause_number": "9.2",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.894
+          }
+        ],
+        "renewal": [],
+        "warranties": [
+          {
+            "summary": "The Contractor warrants all workmanship for 12 months from Final Completion.",
+            "clause_id": "cl-7.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "The Contractor warrants all workmanship for 12 months from Final Completion.",
+                "char_start": 1987,
+                "char_end": 2063,
+                "page_number": 2,
+                "clause_id": "cl-7.1",
+                "clause_number": "7.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.95
+          },
+          {
+            "summary": "The Contractor shall remedy notified defects within a reasonable time.",
+            "clause_id": "cl-7.2",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "The Contractor shall remedy notified defects within a reasonable time.",
+                "char_start": 2068,
+                "char_end": 2138,
+                "page_number": 2,
+                "clause_id": "cl-7.2",
+                "clause_number": "7.2",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "dispute_resolution": [
+          {
+            "summary": "The parties shall first attempt to resolve any dispute by good-faith negotiation.",
+            "clause_id": "cl-10.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "The parties shall first attempt to resolve any dispute by good-faith negotiation.",
+                "char_start": 2659,
+                "char_end": 2740,
+                "page_number": 2,
+                "clause_id": "cl-10.1",
+                "clause_number": "10.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "summary": "Disputes not resolved within 30 days shall be referred to binding arbitration in",
+            "clause_id": "cl-10.2",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "Disputes not resolved within 30 days shall be referred to binding arbitration in\nSpringfield.",
+                "char_start": 2746,
+                "char_end": 2839,
+                "page_number": 2,
+                "clause_id": "cl-10.2",
+                "clause_number": "10.2",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "approval_requirements": [
+          {
+            "summary": "Any change to the scope, price or schedule requires a written change order signed by both",
+            "clause_id": "cl-8.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "Any change to the scope, price or schedule requires a written change order signed by both\nparties.",
+                "char_start": 2164,
+                "char_end": 2262,
+                "page_number": 2,
+                "clause_id": "cl-8.1",
+                "clause_number": "8.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.75
+          },
+          {
+            "summary": "Changes exceeding 10% of the contract price also require approval by the Customer's project",
+            "clause_id": "cl-8.2",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "Changes exceeding 10% of the contract price also require approval by the Customer's project\ndirector.",
+                "char_start": 2267,
+                "char_end": 2368,
+                "page_number": 2,
+                "clause_id": "cl-8.2",
+                "clause_number": "8.2",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.728
+          }
+        ],
+        "change_management": [
+          {
+            "summary": "Any change to the scope, price or schedule requires a written change order signed by both",
+            "clause_id": "cl-8.1",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "Any change to the scope, price or schedule requires a written change order signed by both\nparties.",
+                "char_start": 2164,
+                "char_end": 2262,
+                "page_number": 2,
+                "clause_id": "cl-8.1",
+                "clause_number": "8.1",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.75
+          },
+          {
+            "summary": "Changes exceeding 10% of the contract price also require approval by the Customer's project",
+            "clause_id": "cl-8.2",
+            "evidence": [
+              {
+                "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                "source_type": "contract",
+                "external_ref": null,
+                "quote": "Changes exceeding 10% of the contract price also require approval by the Customer's project\ndirector.",
+                "char_start": 2267,
+                "char_end": 2368,
+                "page_number": 2,
+                "clause_id": "cl-8.2",
+                "clause_number": "8.2",
+                "start_ms": null,
+                "end_ms": null,
+                "speaker": null,
+                "validated": true
+              }
+            ],
+            "confidence": 0.728
+          }
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "risk-001",
+          "category": "ambiguity",
+          "severity": "medium",
+          "title": "Ambiguous term: 'reasonable satisfaction'",
+          "description": "Clause 1.2 uses 'reasonable satisfaction', which is open to interpretation and a common source of disputes.",
+          "recommendation": "Define objective acceptance criteria instead of subjective satisfaction.",
+          "clause_ids": [
+            "cl-1.2"
+          ],
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "\"Final Completion\" means completion of all Works to the reasonable satisfaction of the",
+              "char_start": 317,
+              "char_end": 403,
+              "page_number": 1,
+              "clause_id": "cl-1.2",
+              "clause_number": "1.2",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.9,
+          "detected_by": "rule"
+        },
+        {
+          "risk_id": "risk-002",
+          "category": "ambiguity",
+          "severity": "medium",
+          "title": "Ambiguous term: 'reasonable time'",
+          "description": "Clause 7.2 uses 'reasonable time', which is open to interpretation and a common source of disputes.",
+          "recommendation": "Specify a fixed period, e.g. 'within 10 working days of notification'.",
+          "clause_ids": [
+            "cl-7.2"
+          ],
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "The Contractor shall remedy notified defects within a reasonable time.",
+              "char_start": 2068,
+              "char_end": 2138,
+              "page_number": 2,
+              "clause_id": "cl-7.2",
+              "clause_number": "7.2",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.9,
+          "detected_by": "rule"
+        },
+        {
+          "risk_id": "risk-003",
+          "category": "ambiguity",
+          "severity": "medium",
+          "title": "Ambiguous term: 'as soon as practicable'",
+          "description": "Clause 12.1 uses 'as soon as practicable', which is open to interpretation and a common source of disputes.",
+          "recommendation": "Replace with a fixed notice period, e.g. 'within 2 working days'.",
+          "clause_ids": [
+            "cl-12.1"
+          ],
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "The Contractor shall notify the Customer of any delay as soon as practicable.",
+              "char_start": 2947,
+              "char_end": 3024,
+              "page_number": 2,
+              "clause_id": "cl-12.1",
+              "clause_number": "12.1",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.9,
+          "detected_by": "rule"
+        },
+        "... 5 more"
+      ],
+      "ambiguities": [
+        {
+          "risk_id": "risk-001",
+          "category": "ambiguity",
+          "severity": "medium",
+          "title": "Ambiguous term: 'reasonable satisfaction'",
+          "description": "Clause 1.2 uses 'reasonable satisfaction', which is open to interpretation and a common source of disputes.",
+          "recommendation": "Define objective acceptance criteria instead of subjective satisfaction.",
+          "clause_ids": [
+            "cl-1.2"
+          ],
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "\"Final Completion\" means completion of all Works to the reasonable satisfaction of the",
+              "char_start": 317,
+              "char_end": 403,
+              "page_number": 1,
+              "clause_id": "cl-1.2",
+              "clause_number": "1.2",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.9,
+          "detected_by": "rule"
+        },
+        {
+          "risk_id": "risk-002",
+          "category": "ambiguity",
+          "severity": "medium",
+          "title": "Ambiguous term: 'reasonable time'",
+          "description": "Clause 7.2 uses 'reasonable time', which is open to interpretation and a common source of disputes.",
+          "recommendation": "Specify a fixed period, e.g. 'within 10 working days of notification'.",
+          "clause_ids": [
+            "cl-7.2"
+          ],
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "The Contractor shall remedy notified defects within a reasonable time.",
+              "char_start": 2068,
+              "char_end": 2138,
+              "page_number": 2,
+              "clause_id": "cl-7.2",
+              "clause_number": "7.2",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.9,
+          "detected_by": "rule"
+        },
+        {
+          "risk_id": "risk-003",
+          "category": "ambiguity",
+          "severity": "medium",
+          "title": "Ambiguous term: 'as soon as practicable'",
+          "description": "Clause 12.1 uses 'as soon as practicable', which is open to interpretation and a common source of disputes.",
+          "recommendation": "Replace with a fixed notice period, e.g. 'within 2 working days'.",
+          "clause_ids": [
+            "cl-12.1"
+          ],
+          "evidence": [
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "The Contractor shall notify the Customer of any delay as soon as practicable.",
+              "char_start": 2947,
+              "char_end": 3024,
+              "page_number": 2,
+              "clause_id": "cl-12.1",
+              "clause_number": "12.1",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "confidence": 0.9,
+          "detected_by": "rule"
+        }
+      ],
+      "missing_information": [
+        {
+          "risk_id": "risk-004",
+          "category": "missing_protection",
+          "severity": "high",
+          "title": "No limitation of liability",
+          "description": "Neither party's liability is capped, exposing both to unlimited claims.",
+          "recommendation": "Add a limitation of liability clause with a cap (e.g. the contract price) and standard exclusions.",
+          "clause_ids": [
+            "missing:limitation_of_liability"
+          ],
+          "evidence": [],
+          "confidence": 0.8,
+          "detected_by": "rule"
+        },
+        {
+          "risk_id": "risk-005",
+          "category": "missing_protection",
+          "severity": "medium",
+          "title": "No insurance requirement",
+          "description": "The contract does not require the vendor to hold insurance for the work.",
+          "recommendation": "Require appropriate insurance (e.g. public liability, professional indemnity) with minimum cover amounts.",
+          "clause_ids": [
+            "missing:insurance"
+          ],
+          "evidence": [],
+          "confidence": 0.8,
+          "detected_by": "rule"
+        }
+      ],
+      "recommendations": [
+        "Add a limitation of liability clause with a cap (e.g. the contract price) and standard exclusions.",
+        "Keep one payment period and delete or reconcile the other clause.",
+        "Define objective acceptance criteria instead of subjective satisfaction.",
+        "... 5 more"
+      ],
+      "quality": {
+        "analysis_mode": "deterministic",
+        "llm_model": null,
+        "extraction_confidence": 0.9712,
+        "evidence_items": 39,
+        "evidence_validated": 39,
+        "llm_findings_accepted": 0,
+        "llm_findings_rejected": 0,
+        "warnings": []
+      },
+      "disclaimer": "Automated contract analysis for workflow support. It may be incomplete or wrong and is not legal advice. Every finding cites its source text; verify important terms against the original document.",
+      "analyzed_at": "2026-12-04T08:25:06.334601Z"
+    }
+  }
+}

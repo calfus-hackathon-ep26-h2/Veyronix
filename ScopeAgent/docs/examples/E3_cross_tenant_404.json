@@ -1,0 +1,32 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/contracts/ctr-elm-street/analysis",
+    "headers": {
+      "Authorization": "Bearer <AI_SERVICE_TOKEN>",
+      "X-Tenant-ID": "tenant-someone-else",
+      "X-Workspace-ID": "ws-elm-street",
+      "X-Actor-User-ID": "user-dana",
+      "X-Actor-Party-Role": "customer",
+      "X-Correlation-ID": "corr-demo-001",
+      "X-Permissions": "contracts:analyze,contracts:read,contracts:propose_changes,conversations:read,financials:read,amendments:read,amendments:record_decision,inputs:process,jobs:read"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "x-request-id": "fd4acc27-b90e-46c6-8ec6-5244087fd80b"
+    },
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Contract not found in this workspace.",
+        "details": {
+          "contract_id": "ctr-elm-street"
+        },
+        "request_id": "fd4acc27-b90e-46c6-8ec6-5244087fd80b"
+      }
+    }
+  }
+}

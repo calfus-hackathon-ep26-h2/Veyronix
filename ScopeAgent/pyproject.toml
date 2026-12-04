@@ -1,0 +1,60 @@
+[project]
+name = "holdmyscope-ai"
+version = "0.2.0"
+description = "HoldMyScope AI Intelligence Layer: contract analysis, universal input processing, hybrid retrieval and amendment proposals."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # API
+    "fastapi>=0.115,<0.116",
+    "uvicorn[standard]>=0.34,<0.35",
+    "pydantic>=2.10,<3",
+    "pydantic-settings>=2.7,<3",
+    "python-dotenv>=1.0",
+    # Persistence
+    "sqlalchemy>=2.0.36,<2.1",
+    "psycopg[binary]>=3.2,<4",
+    "pgvector>=0.3.6",
+    "alembic>=1.14,<2",
+    "numpy>=1.26",
+    # Document processing
+    "pdfplumber>=0.11.4",
+    "python-docx>=1.1.2",
+    "pillow>=11.0",
+    # Outbound HTTP (model providers)
+    "httpx>=0.28,<0.29",
+]
+
+[project.optional-dependencies]
+# Local OCR engine for scanned PDFs and images (no system packages needed).
+ocr = ["rapidocr-onnxruntime>=1.4.4"]
+# Local speech-to-text for audio / voice notes (bundles its own ffmpeg via PyAV).
+audio = ["faster-whisper>=1.1.0"]
+# Local semantic embeddings (ONNX, no API key).
+embeddings = ["fastembed>=0.4.2"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "reportlab>=4.2",
+    # Self-contained PostgreSQL 16 + pgvector for local dev and integration
+    # tests when Docker is not available. Not used in deployed environments.
+    "pgserver>=0.1.4",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "integration: needs PostgreSQL with pgvector",
+    "eval: retrieval / extraction quality evaluation",
+    "security: authorization and isolation tests",
+    "slow: downloads models or runs heavy local inference",
+]
+filterwarnings = ["ignore::DeprecationWarning:starlette.testclient"]

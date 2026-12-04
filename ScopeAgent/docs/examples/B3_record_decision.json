@@ -1,0 +1,495 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/contracts/changes/66186461-03b3-4a15-89de-1b5c5aafc31d/decision",
+    "headers": {
+      "Authorization": "Bearer <AI_SERVICE_TOKEN>",
+      "X-Tenant-ID": "tenant-demo-74f60b",
+      "X-Workspace-ID": "ws-elm-street",
+      "X-Actor-User-ID": "user-dana",
+      "X-Actor-Party-Role": "customer",
+      "X-Correlation-ID": "corr-demo-001",
+      "X-Permissions": "contracts:analyze,contracts:read,contracts:propose_changes,conversations:read,financials:read,amendments:read,amendments:record_decision,inputs:process,jobs:read"
+    },
+    "body": {
+      "status": "approved",
+      "backend_amendment_ref": "backend-amd-77",
+      "decided_by": "user-omar",
+      "note": "Signed change order CO-3"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "x-request-id": "336fa673-079e-46fa-ae72-9fcde365a726"
+    },
+    "body": {
+      "proposal_id": "66186461-03b3-4a15-89de-1b5c5aafc31d",
+      "contract_id": "ctr-elm-street",
+      "base_version_number": 1,
+      "status": "approved",
+      "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+      "statements": [
+        {
+          "statement_id": "st-003",
+          "text": "We would like to add electrical maintenance to the existing scope.",
+          "statement_type": "proposed_amendment",
+          "speaker": "Dana Whitfield",
+          "rationale": "Requests a change to a contractual term.",
+          "evidence": [
+            {
+              "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+              "source_type": "voice_note",
+              "external_ref": null,
+              "quote": "We would like to add electrical maintenance to the existing scope.",
+              "char_start": 75,
+              "char_end": 141,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": 6400,
+              "end_ms": 9400,
+              "speaker": "Dana Whitfield",
+              "validated": true
+            }
+          ],
+          "confidence": 0.9,
+          "detected_by": "rule"
+        },
+        {
+          "statement_id": "st-004",
+          "text": "Please extend the delivery deadline by two weeks because the cabinets are delayed.",
+          "statement_type": "proposed_amendment",
+          "speaker": "Dana Whitfield",
+          "rationale": "Requests a change to a contractual term.",
+          "evidence": [
+            {
+              "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+              "source_type": "voice_note",
+              "external_ref": null,
+              "quote": "Please extend the delivery deadline by two weeks because the cabinets are delayed.",
+              "char_start": 142,
+              "char_end": 224,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": 9600,
+              "end_ms": 12600,
+              "speaker": "Dana Whitfield",
+              "validated": true
+            }
+          ],
+          "confidence": 0.9,
+          "detected_by": "rule"
+        },
+        {
+          "statement_id": "st-005",
+          "text": "Also, increase the installation price by 15% as we agreed on the call.",
+          "statement_type": "proposed_amendment",
+          "speaker": "Dana Whitfield",
+          "rationale": "Requests a change to a contractual term.",
+          "evidence": [
+            {
+              "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+              "source_type": "voice_note",
+              "external_ref": null,
+              "quote": "Also, increase the installation price by 15% as we agreed on the call.",
+              "char_start": 225,
+              "char_end": 295,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": 12800,
+              "end_ms": 15800,
+              "speaker": "Dana Whitfield",
+              "validated": true
+            }
+          ],
+          "confidence": 0.9,
+          "detected_by": "rule"
+        },
+        "... 1 more"
+      ],
+      "changes": [
+        {
+          "change_id": "chg-001",
+          "contract_id": "ctr-elm-street",
+          "base_version_number": 1,
+          "original_clause_id": "cl-2.1",
+          "original_clause_number": "2.1",
+          "original_clause_text": "2.1 The Contractor shall perform the following Works at 14 Elm Street, Springfield:\n(a) demolition of the existing kitchen;\n(b) installation of kitchen cabinets, countertops and fixtures;\n(c) interior painting of all living areas;\n(d) flooring replacement in two bedrooms.",
+          "proposed_clause_text": "2.1 The Contractor shall perform the following Works at 14 Elm Street, Springfield:\n(a) demolition of the existing kitchen;\n(b) installation of kitchen cabinets, countertops and fixtures;\n(c) interior painting of all living areas;\n(d) flooring replacement in two bedrooms;\n(e) electrical maintenance.",
+          "change_type": "add_scope",
+          "summary": "'electrical maintenance' is added to the scope of work in clause 2.1.",
+          "reason": null,
+          "supporting_evidence": [
+            {
+              "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+              "source_type": "voice_note",
+              "external_ref": null,
+              "quote": "We would like to add electrical maintenance to the existing scope.",
+              "char_start": 75,
+              "char_end": 141,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": 6400,
+              "end_ms": 9400,
+              "speaker": "Dana Whitfield",
+              "validated": true
+            },
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "2.1 The Contractor shall perform the following Works at 14 Elm Street, Springfield:\n(a) demolition of the existing kitchen;\n(b) installation of kitchen cabinets, countertops and fixtures;\n(c) interior painting of all living areas;\n(d) flooring replacement in two bedrooms.",
+              "char_start": 431,
+              "char_end": 703,
+              "page_number": 1,
+              "clause_id": "cl-2.1",
+              "clause_number": "2.1",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "financial_impact": {
+            "currency": "USD",
+            "existing_amount": null,
+            "proposed_amount": null,
+            "delta": null,
+            "delta_percent": null,
+            "contract_value_before": "48000.00",
+            "contract_value_after": null,
+            "significant": false,
+            "basis": "unknown: no price stated or quoted"
+          },
+          "timeline_impact": null,
+          "downstream_effects": [
+            "Clause 3.1 exclusions change."
+          ],
+          "affected_parties": [
+            "Maple Grove Holdings LLC",
+            "BrightBuild Contractors Inc."
+          ],
+          "approval_requirements": [
+            {
+              "party_role": "customer",
+              "party_name": "Maple Grove Holdings LLC",
+              "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+              "evidence": []
+            },
+            {
+              "party_role": "vendor",
+              "party_name": "BrightBuild Contractors Inc.",
+              "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+              "evidence": []
+            }
+          ],
+          "issues": [
+            {
+              "kind": "missing_information",
+              "message": "No price is stated for the added scope.",
+              "evidence": []
+            },
+            {
+              "kind": "conflict",
+              "message": "'Electrical maintenance' is currently excluded by clause 3.1; the exclusion must be removed.",
+              "evidence": [
+                {
+                  "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+                  "source_type": "contract",
+                  "external_ref": null,
+                  "quote": "Electrical maintenance",
+                  "char_start": 911,
+                  "char_end": 933,
+                  "page_number": 1,
+                  "clause_id": "cl-3.1",
+                  "clause_number": "3.1",
+                  "start_ms": null,
+                  "end_ms": null,
+                  "speaker": null,
+                  "validated": true
+                }
+              ]
+            }
+          ],
+          "confidence": 0.895,
+          "consolidated_clause_text": "2.1 The Contractor shall perform the following Works at 14 Elm Street, Springfield:\n(a) demolition of the existing kitchen;\n(b) installation of kitchen cabinets, countertops and fixtures;\n(c) [Deleted];\n(d) flooring replacement in two bedrooms;\n(e) electrical maintenance.",
+          "related_change_ids": [
+            "chg-006"
+          ],
+          "drafting_method": "deterministic_substitution",
+          "validation_checks": [
+            "draft differs from original",
+            "only the requested values changed",
+            "clause number preserved"
+          ],
+          "ready_for_approval": false
+        },
+        {
+          "change_id": "chg-002",
+          "contract_id": "ctr-elm-street",
+          "base_version_number": 1,
+          "original_clause_id": "cl-3.1",
+          "original_clause_number": "3.1",
+          "original_clause_text": "3.1 Electrical maintenance, plumbing relocation and landscaping are excluded from the scope of\nthis Agreement.",
+          "proposed_clause_text": "3.1 Plumbing relocation and landscaping are excluded from the scope of\nthis Agreement.",
+          "change_type": "add_scope",
+          "summary": "Consequential: 'Electrical maintenance' removed from the exclusions in clause 3.1.",
+          "reason": null,
+          "supporting_evidence": [
+            {
+              "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+              "source_type": "voice_note",
+              "external_ref": null,
+              "quote": "We would like to add electrical maintenance to the existing scope.",
+              "char_start": 75,
+              "char_end": 141,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": 6400,
+              "end_ms": 9400,
+              "speaker": "Dana Whitfield",
+              "validated": true
+            },
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "3.1 Electrical maintenance, plumbing relocation and landscaping are excluded from the scope of\nthis Agreement.",
+              "char_start": 907,
+              "char_end": 1017,
+              "page_number": 1,
+              "clause_id": "cl-3.1",
+              "clause_number": "3.1",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "financial_impact": null,
+          "timeline_impact": null,
+          "downstream_effects": [],
+          "affected_parties": [
+            "Maple Grove Holdings LLC",
+            "BrightBuild Contractors Inc."
+          ],
+          "approval_requirements": [
+            {
+              "party_role": "customer",
+              "party_name": "Maple Grove Holdings LLC",
+              "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+              "evidence": []
+            },
+            {
+              "party_role": "vendor",
+              "party_name": "BrightBuild Contractors Inc.",
+              "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+              "evidence": []
+            }
+          ],
+          "issues": [],
+          "confidence": 0.895,
+          "consolidated_clause_text": "3.1 Plumbing relocation and landscaping are excluded from the scope of\nthis Agreement.",
+          "related_change_ids": [],
+          "drafting_method": "deterministic_substitution",
+          "validation_checks": [
+            "draft differs from original",
+            "only the requested values changed",
+            "clause number preserved"
+          ],
+          "ready_for_approval": false
+        },
+        {
+          "change_id": "chg-003",
+          "contract_id": "ctr-elm-street",
+          "base_version_number": 1,
+          "original_clause_id": "cl-5.4",
+          "original_clause_number": "5.4",
+          "original_clause_text": "5.4 The delivery deadline for Final Completion is 30 April 2027.",
+          "proposed_clause_text": "5.4 The delivery deadline for Final Completion is 14 May 2027.",
+          "change_type": "extend_deadline",
+          "summary": "Delivery deadline moves from 30 April 2027 to 14 May 2027 (+14 days).",
+          "reason": "the cabinets are delayed",
+          "supporting_evidence": [
+            {
+              "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+              "source_type": "voice_note",
+              "external_ref": null,
+              "quote": "Please extend the delivery deadline by two weeks because the cabinets are delayed.",
+              "char_start": 142,
+              "char_end": 224,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": 9600,
+              "end_ms": 12600,
+              "speaker": "Dana Whitfield",
+              "validated": true
+            },
+            {
+              "source_id": "f3626c96-548d-480c-b797-9f14752583c8",
+              "source_type": "contract",
+              "external_ref": null,
+              "quote": "5.4 The delivery deadline for Final Completion is 30 April 2027.",
+              "char_start": 1710,
+              "char_end": 1774,
+              "page_number": 1,
+              "clause_id": "cl-5.4",
+              "clause_number": "5.4",
+              "start_ms": null,
+              "end_ms": null,
+              "speaker": null,
+              "validated": true
+            }
+          ],
+          "financial_impact": null,
+          "timeline_impact": {
+            "existing_date": "2027-04-30",
+            "proposed_date": "2027-05-14",
+            "delta_days": 14,
+            "affected_milestones": [],
+            "exceeds_completion_date": false
+          },
+          "downstream_effects": [
+            "Clause 6.1 (Penalties) refers to the delivery deadline and is affected indirectly."
+          ],
+          "affected_parties": [
+            "Maple Grove Holdings LLC",
+            "BrightBuild Contractors Inc."
+          ],
+          "approval_requirements": [
+            {
+              "party_role": "customer",
+              "party_name": "Maple Grove Holdings LLC",
+              "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+              "evidence": []
+            },
+            {
+              "party_role": "vendor",
+              "party_name": "BrightBuild Contractors Inc.",
+              "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+              "evidence": []
+            }
+          ],
+          "issues": [],
+          "confidence": 0.9,
+          "consolidated_clause_text": "5.4 The delivery deadline for Final Completion is 14 May 2027.",
+          "related_change_ids": [],
+          "drafting_method": "deterministic_substitution",
+          "validation_checks": [
+            "draft differs from original",
+            "only the requested values changed",
+            "clause number preserved"
+          ],
+          "ready_for_approval": true
+        },
+        "... 3 more"
+      ],
+      "non_actionable_statements": [
+        {
+          "statement_id": "st-001",
+          "text": "Hi Omar, it's Dana from Maple Grove.",
+          "statement_type": "non_contractual",
+          "speaker": "Dana Whitfield",
+          "rationale": "No contractual content.",
+          "evidence": [
+            {
+              "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+              "source_type": "voice_note",
+              "external_ref": null,
+              "quote": "Hi Omar, it's Dana from Maple Grove.",
+              "char_start": 0,
+              "char_end": 36,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": 0,
+              "end_ms": 3000,
+              "speaker": "Dana Whitfield",
+              "validated": true
+            }
+          ],
+          "confidence": 0.85,
+          "detected_by": "rule"
+        },
+        {
+          "statement_id": "st-002",
+          "text": "Thanks for the site visit on Tuesday.",
+          "statement_type": "non_contractual",
+          "speaker": "Dana Whitfield",
+          "rationale": "No contractual content.",
+          "evidence": [
+            {
+              "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+              "source_type": "voice_note",
+              "external_ref": null,
+              "quote": "Thanks for the site visit on Tuesday.",
+              "char_start": 37,
+              "char_end": 74,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": 3200,
+              "end_ms": 6200,
+              "speaker": "Dana Whitfield",
+              "validated": true
+            }
+          ],
+          "confidence": 0.85,
+          "detected_by": "rule"
+        },
+        {
+          "statement_id": "st-007",
+          "text": "See you on Monday.",
+          "statement_type": "non_contractual",
+          "speaker": "Dana Whitfield",
+          "rationale": "No contractual content.",
+          "evidence": [
+            {
+              "source_id": "c1f82e74-7b06-4bc2-b3c7-fc06f6851493",
+              "source_type": "voice_note",
+              "external_ref": null,
+              "quote": "See you on Monday.",
+              "char_start": 374,
+              "char_end": 392,
+              "page_number": null,
+              "clause_id": null,
+              "clause_number": null,
+              "start_ms": 19200,
+              "end_ms": 22200,
+              "speaker": "Dana Whitfield",
+              "validated": true
+            }
+          ],
+          "confidence": 0.85,
+          "detected_by": "rule"
+        }
+      ],
+      "requires_approval_from": [
+        {
+          "party_role": "customer",
+          "party_name": "Maple Grove Holdings LLC",
+          "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+          "evidence": []
+        },
+        {
+          "party_role": "vendor",
+          "party_name": "BrightBuild Contractors Inc.",
+          "reason": "Amendments to a two-party contract require both parties' agreement (no change clause found).",
+          "evidence": []
+        }
+      ],
+      "issues": [],
+      "total_financial_delta": "2700.00",
+      "currency": "USD",
+      "analysis_mode": "deterministic",
+      "created_at": "2026-12-04T08:25:06.395174Z",
+      "disclaimer": "AI-generated proposal. It does not modify the contract. Only the backend approval workflow can create a new approved contract version."
+    }
+  }
+}

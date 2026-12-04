@@ -1,0 +1,78 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/contracts/changes/compare",
+    "headers": {
+      "Authorization": "Bearer <AI_SERVICE_TOKEN>",
+      "X-Tenant-ID": "tenant-demo-74f60b",
+      "X-Workspace-ID": "ws-elm-street",
+      "X-Actor-User-ID": "user-dana",
+      "X-Actor-Party-Role": "customer",
+      "X-Correlation-ID": "corr-demo-001",
+      "X-Permissions": "contracts:analyze,contracts:read,contracts:propose_changes,conversations:read,financials:read,amendments:read,amendments:record_decision,inputs:process,jobs:read"
+    },
+    "body": {
+      "contract_id": "ctr-elm-street",
+      "changes": [
+        {
+          "action": "extend_deadline",
+          "target": "delivery deadline",
+          "duration_days": 21,
+          "reason": "permit delay"
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "x-request-id": "bae843a5-fcbd-437f-8342-9997e9bc39e1"
+    },
+    "body": {
+      "contract_id": "ctr-elm-street",
+      "base_version_number": 1,
+      "statements": [],
+      "comparisons": [
+        {
+          "request_id": "rq-001",
+          "action": "extend_deadline",
+          "target": "delivery deadline",
+          "matched_clause": {
+            "clause_id": "cl-5.4",
+            "clause_number": "5.4",
+            "heading": "Timeline",
+            "category": "timeline",
+            "score": 8.25,
+            "matched_terms": [
+              "delivery",
+              "deadline"
+            ],
+            "method": "lexical+hybrid"
+          },
+          "original_clause_text": "5.4 The delivery deadline for Final Completion is 30 April 2027.",
+          "existing_value": "30 April 2027",
+          "proposed_value": "21 May 2027",
+          "what_changes": "Delivery deadline moves from 30 April 2027 to 21 May 2027 (+21 days).",
+          "unchanged": [
+            "All other milestone dates are unchanged."
+          ],
+          "financial_impact": null,
+          "timeline_impact": {
+            "existing_date": "2027-04-30",
+            "proposed_date": "2027-05-21",
+            "delta_days": 21,
+            "affected_milestones": [],
+            "exceeds_completion_date": false
+          },
+          "downstream_effects": [
+            "Clause 6.1 (Penalties) refers to the delivery deadline and is affected indirectly."
+          ],
+          "issues": [],
+          "related_evidence": [],
+          "confidence": 0.95
+        }
+      ],
+      "persisted": false
+    }
+  }
+}

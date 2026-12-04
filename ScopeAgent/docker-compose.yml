@@ -1,0 +1,47 @@
+# Local stack: PostgreSQL 16 + pgvector, one-shot migrations, the AI service.
+#   AI_SERVICE_TOKEN=$(python -c "import secrets;print(secrets.token_urlsafe(32))") docker compose up --build
+# Swagger: http://localhost:8000/docs
+name: holdmyscope-ai
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: holdmyscope
+      POSTGRES_PASSWORD: holdmyscope        # local-only credential
+      POSTGRES_DB: holdmyscope
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U holdmyscope -d holdmyscope"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: .
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://holdmyscope:holdmyscope@db:5432/holdmyscope
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+
+  ai:
+    build: .
+    environment:
+      APP_ENV: ${APP_ENV:-staging}
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?set AI_SERVICE_TOKEN (see .env.example)}
+      DATABASE_URL: postgresql+psycopg://holdmyscope:holdmyscope@db:5432/holdmyscope
+      LLM_PROVIDER: ${LLM_PROVIDER:-none}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-hashing}
+      STT_PROVIDER: ${STT_PROVIDER:-none}
+    ports: ["8000:8000"]
+    volumes: [objects:/data/object-store]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+volumes:
+  pgdata:
+  objects:
