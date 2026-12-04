@@ -42,6 +42,16 @@ We're building something for the very last line.
 | Is it a product? | **No.** It's a prototype. Yet. |
 | Is it ready? | Hold on. ✋ |
 
+## 📦 What's in this repo
+
+Just the skeleton. The good stuff stays in the oven until the reveal. 🍳
+
+| Folder | What it is | Run it |
+|---|---|---|
+| 📱 [`FieldDesk/`](FieldDesk/) | Flutter app shell | `flutter run` |
+| 🧱 [`ScopeCore/`](ScopeCore/) | FastAPI service shell | `uv run uvicorn app.main:app` |
+| 🧠 [`ScopeAgent/`](ScopeAgent/) | FastAPI service shell | `uv run uvicorn app.main:app --port 8001` |
+
 ## 🗓️ Roadmap
 
 - [x] Hear "just one small change" for the 1,000th time
